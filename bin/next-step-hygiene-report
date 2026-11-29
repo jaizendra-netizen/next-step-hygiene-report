@@ -1,0 +1,63 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/../src/NextStepHygieneReport.php';
+
+use OneGTMLab\NextStepHygieneReport\NextStepHygieneReport as Report;
+
+$usage = "usage: next-step-hygiene-report deals.csv --today yyyy-mm-dd\nColumns: deal_id, owner, next_step, next_step_date (yyyy-mm-dd, may be empty). --today is required: the tool never reads the clock. More: https://www.onegtmlab.dev/growth-playbooks/claude-code-for-sales\n";
+$args = array_slice($argv, 1);
+if (!$args || in_array('-h', $args, true) || in_array('--help', $args, true)) {
+    fwrite(STDERR, $usage);
+    exit(2);
+}
+$file = null;
+$todayText = null;
+for ($i = 0; $i < count($args); $i++) {
+    $a = $args[$i];
+    if ($a === '--today') {
+        if (!isset($args[$i + 1])) {
+            fwrite(STDERR, "error: --today needs a value\n");
+            exit(2);
+        }
+        $todayText = $args[++$i];
+    } elseif (str_starts_with($a, '--today=')) {
+        $todayText = substr($a, 8);
+    } elseif (str_starts_with($a, '-')) {
+        fwrite(STDERR, "error: unknown option $a\n");
+        exit(2);
+    } elseif ($file === null) {
+        $file = $a;
+    } else {
+        fwrite(STDERR, "error: give exactly one CSV file\n");
+        exit(2);
+    }
+}
+if ($file === null) {
+    fwrite(STDERR, "error: give a CSV file\n");
+    exit(2);
+}
+if ($todayText === null) {
+    fwrite(STDERR, "error: --today yyyy-mm-dd is required\n");
+    exit(2);
+}
+try {
+    $today = Report::parseToday($todayText);
+} catch (InvalidArgumentException $e) {
+    fwrite(STDERR, 'error: ' . $e->getMessage() . "\n");
+    exit(1);
+}
+$text = is_file($file) ? @file_get_contents($file) : false;
+if ($text === false) {
+    fwrite(STDERR, "error: cannot read $file\n");
+    exit(2);
+}
+try {
+    $rows = Report::parseCsv($text);
+} catch (InvalidArgumentException $e) {
+    fwrite(STDERR, 'error: ' . $e->getMessage() . "\n");
+    exit(1);
+}
+echo Report::render(Report::analyze($rows, $today));
+exit(0);

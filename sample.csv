@@ -1,0 +1,11 @@
+deal_id,owner,next_step,next_step_date
+D01,Alpha,Send proposal,2026-01-10
+D02,Alpha,Call back,2026-01-15
+D03,Alpha,,
+D04,Beta,Book demo,2026-01-20
+D05,Beta,Follow up,
+D06,Beta,Share pricing,2026-01-01
+D07,Beta,Intro call,2026-02-01
+D08,Gamma,Check in,2026-01-13
+D09,Gamma,Send contract,
+D10,Gamma,,2026-01-18

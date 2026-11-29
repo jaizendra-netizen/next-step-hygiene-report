@@ -1,0 +1,14 @@
+{
+  "name": "jaizendra-netizen/next-step-hygiene-report",
+  "description": "PHP CLI and library: check a CSV of open deals for missing, undated and overdue next steps, and show which owners have the most deals that need attention.",
+  "type": "project",
+  "license": "MIT",
+  "homepage": "https://www.onegtmlab.dev/growth-playbooks/claude-code-for-sales",
+  "keywords": ["claude-code-for-sales", "next-step", "pipeline", "hygiene", "gtm", "onegtmlab"],
+  "authors": [{"name": "OneGTMLab", "homepage": "https://www.onegtmlab.dev"}],
+  "require": { "php": ">=8.1" },
+  "autoload": { "psr-4": { "OneGTMLab\\NextStepHygieneReport\\": "src/" } },
+  "bin": ["bin/next-step-hygiene-report"],
+  "scripts": { "test": "php tests/run.php" },
+  "support": { "source": "https://github.com/jaizendra-netizen/next-step-hygiene-report" }
+}

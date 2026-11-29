@@ -1,0 +1,10 @@
+{
+  "name": "next-step-hygiene-report",
+  "description": "PHP CLI and library: deals with no next step, no date or an overdue date, per owner, from a CSV and a today date you pass.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
